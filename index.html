@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publishing Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Publishing Planner</h1>
+
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="View">
+        <button type="button" data-view="week" role="radio">Weeks</button>
+        <button type="button" data-view="list" role="radio">List</button>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="sw-releases" role="switch">
+        <span class="track"><span class="thumb"></span></span>
+        <span class="lbl">Films &amp; series</span>
+      </label>
+
+      <label class="switch">
+        <input type="checkbox" id="sw-events" role="switch">
+        <span class="track"><span class="thumb"></span></span>
+        <span class="lbl">Events</span>
+      </label>
+
+      <button type="button" id="go-today" class="ghost">Today</button>
+
+      <span id="mode" class="mode"></span>
+    </div>
+
+    <ul class="legend">
+      <li><span class="dot video-confirmed"></span>Confirmed</li>
+      <li><span class="dot video-proposed"></span>Proposed</li>
+      <li><span class="dot video-original"></span>Original plan</li>
+      <li><span class="dot video-moved"></span>Moved</li>
+      <li class="rel"><span class="dot film"></span>Film</li>
+      <li class="rel"><span class="dot series"></span>Series</li>
+      <li class="evt"><span class="dot event"></span>Event</li>
+    </ul>
+
+    <div class="bar-right">
+      <button type="button" id="open-prompt" class="ghost" title="Edit the prompt copied by right-click > Copy prompt">Master prompt</button>
+    </div>
+  </header>
+
+  <main id="calendar"></main>
+
+  <section id="backlog"></section>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="ctx" class="ctx" role="menu" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="modal" class="modal"></dialog>
+
+  <!-- Data: one file per type. Edit these to update the planner. -->
+  <script src="data/videos.js"></script>
+  <script src="data/films.js"></script>
+  <script src="data/series.js"></script>
+  <script src="data/events.js"></script>
+  <script src="data/prompt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
