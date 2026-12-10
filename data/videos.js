@@ -18,7 +18,7 @@ window.PLANNER.videos = [
   // ---- December 2026 ----
   { id: "N01", date: "2026-12-10", title: "Dune: Part Three Reviews Are In: Masterpiece or Mess?", status: "confirmed", score: 9, note: "For today or tomorrow. Full reviews came out Dec 9. Spoiler-free review roundup. Check the Rotten Tomatoes score just before recording." },
   { id: "T01", date: "2026-12-12", title: "2027 Movies You Can't Miss", status: "confirmed", note: "Replaces 'December Films You Shouldn't Miss'. Takes V01's slot." },
-  { id: "N02", date: "2026-12-13", title: "You Only Need 2 Movies Before Avengers: Doomsday", status: "proposed", score: 8, note: "Disney+'s official list is 15 titles (~40h). Joe Russo reportedly said Endgame + Loki is enough." },
+  { id: "N02", date: "2026-12-13", title: "You Only Need 2 Movies Before Avengers: Doomsday", status: "confirmed", score: 8, note: "Disney+'s official list is 15 titles (~40h). Joe Russo reportedly said Endgame + Loki is enough." },
   { id: "T02", date: "2026-12-15", title: "Paul Is the Villain: What the Dune 3 Trailer Is Hiding", status: "confirmed", note: "3 days before Dune: Part Three. Takes V02's slot." },
   { id: "T03", date: "2026-12-17", title: "Dune 1 & 2 Recap (Before You Watch Part Three)", status: "confirmed", note: "Extra slot outside the action plan. Recap searches peak the day before release and on opening weekend." },
   { id: "T04", date: "2026-12-18", title: "Trinity: #1 on Netflix Even Though Critics Hate It", status: "confirmed", note: "Same day as Dune and Avengers come out. Takes V03's slot." },
