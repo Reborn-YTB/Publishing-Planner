@@ -44,26 +44,29 @@ Today is {{today}}.
 - English narration for a faceless channel (voice or TTS): conversational, short sentences, easy to read aloud. No "welcome back to the channel" intro.
 - 16:9, 1080p, 8 to 12 minutes, so about 1,200 to 1,700 words of narration (about 150 words per minute). If the topic does not hold 8 minutes, say so and propose a shorter length rather than padding.
 - Structure: hook (0:00-0:30) that makes a clear promise and opens a loop, quick context, 3 to 5 main beats each ending with a mini payoff and a reason to keep watching, the big payoff, a short outro with one call to action.
-- Mark every claim in the script: [FACT #n] with the source number, [THEORY], or [OPINION].
+- The VO must be TTS-ready (rules in doc/01_SCRIPT_TEMPLATE.md sections 4 and 5): no markers in the narration ([FACT], [THEORY], [OPINION], [PAUSE]...), names with their real spelling (no phonetic respelling), no ALL-CAPS words. Use spoken punctuation, not written: only periods, commas, question marks, exclamation marks and apostrophes. No colons (write "Dune Part Three" in the VO; titles keep their colon only on screen), no quote marks, dashes, ellipses, parentheses or periods after initials, and no clipped fragments ("Same movie. Same week." becomes "Same movie, same week."). Every mark is a pause for the TTS. Flag speculation out loud ("here's my take", "that's a theory") and label it THEORY on screen. Under each scene, add a "Sources:" line with the source numbers used.
 
 ## Deliverable
 ### Folders
 - Choose a short folder name for this video: lowercase, no spaces, 1 to 3 words joined with "-", that says what the video is about. Examples: dune3, dune3-ending, avengers-credits, panem-map. Look in videos/ and shorts/ first: the name must not already be used by another video. Tell me the name you chose.
-- The long video goes in videos/<name>/ in the workspace. Its Shorts go in shorts/<name>/ (same name). Create videos/ and shorts/ if they do not exist yet.
+- Everything for the long video goes in videos/<name>/ in the workspace: the script .md, its Shorts (inside the .md) and all its TTS JSON files. Create videos/ if it does not exist yet.
 - If this video is itself a Short (the title or my instructions say so), use only shorts/<name>/ and the Shorts format (9:16, 30 to 60 seconds).
 - If a folder already exists for this same video, keep what is in it and do not overwrite files without asking me.
 
-Write the script as a Markdown file: videos/<name>/script.md, with these sections:
+Write ONE big Markdown file for the script: videos/<name>/{{date_iso}}-{{slug}}.md, with these sections (format in doc/01_SCRIPT_TEMPLATE.md section 5; no Pronunciation section, no Assets section):
 1. Packaging: 3 title options (under 60 characters, no clickbait the video does not pay off) with your pick, and 3 thumbnail ideas (2 to 4 words of text + the image).
-2. Script: one block per scene with timestamp, narration (VO), visual idea (B-roll, motion graphics, text on screen) and on-screen text.
-3. Pronunciation notes for names that TTS may get wrong.
-4. Sources: numbered list with URL and the date you checked it.
-5. Assets: every visual or sound the script needs, with a suggested source and the rights to check. Prefer my own motion graphics, maps, text and authorised material. Never assume a short film clip is automatically allowed.
-6. YouTube: description (first 2 lines are the hook), chapters, 10 tags, a pinned comment that asks a question.
-7. Shorts: write 1 or 2 Short scripts of 30 to 60 seconds (9:16), each telling one standalone idea from the video, not just a cut-out clip. Put each one in its own file in shorts/<name>/ (short-1.md, short-2.md) with hook, narration, visuals, on-screen text and a title. In script.md, just list them with their file paths.
-8. Scenes JSON for ClipNook: a json code block with an array of scenes { "id", "start", "end", "narration", "visual", "onScreenText" }.
-9. TTS JSON for TTS Studio (format and rules in doc/01_SCRIPT_TEMPLATE.md section 5.1): a json code block with an array of items, one item per VO paragraph (40 to 120 words, one idea), in VO order: { "index": 1, 2, 3... across the whole video, "scene": the scene number (S03 = 3), "text": the paragraph exactly as in the VO (TTS-ready), "voice": "Eric", "instruction": the style line from doc/02_VOICE_SETUP.md section 2 (hook style for the hook, twist style for the final twist, default style elsewhere), "output": "E:/Studio/Film/videos/<name>/audio", "batch": "<name>" }. Every item carries every field. The text of a scene's items joined together must equal that scene's narration in the ClipNook JSON. No {PLACEHOLDERS} and no alternative lines in "text": if a value is unknown yet, say so in one line above the block. Also save the same array as videos/<name>/tts.json. TTS Studio names the files XXX_SYY_<first 10 chars>__<last 10 chars>.wav (XXX = index, YY = scene).
-10. Pre-publish checklist from section 10 of YOUTUBE_ACTION_PLAN.md (Definition of Done), with what I still need to check by hand.
+2. Script: one block per scene with timestamp, narration (VO, TTS-ready), visual idea (B-roll, motion graphics, text on screen), on-screen text and a "Sources:" line. Prefer my own motion graphics, maps, text and authorised material. Never assume a short film clip is automatically allowed.
+3. Sources: numbered list with URL and the date you checked it.
+4. YouTube: description (first 2 lines are the hook), chapters, 10 tags, a pinned comment that asks a question.
+5. Shorts: 1 to 4 Short scripts of 30 to 60 seconds (9:16), each telling one standalone idea from the video, not just a cut-out clip, with title, VO, a table of visuals and on-screen text, and sources.
+6. Scenes JSON for ClipNook: a json code block with an array of scenes { "id", "start", "end", "narration", "visual", "onScreenText" }.
+7. TTS JSON files: a short table listing the TTS JSON files below (file, what it is for, number of items, batch, audio folder). Do NOT put the TTS JSON itself in the .md.
+8. Pre-publish checklist from section 10 of YOUTUBE_ACTION_PLAN.md (Definition of Done), with what I still need to check by hand.
+
+Then write the TTS JSON for TTS Studio as SEPARATE .json files in videos/<name>/ (TTS Studio opens them directly; format and rules in doc/01_SCRIPT_TEMPLATE.md section 5.1):
+- tts-<name>-main-video.json for the main video.
+- tts-<name>-short-1.json, tts-<name>-short-2.json... one file per Short.
+Each file is a JSON array of items, in VO order. Cut the items BY HAND, one whole idea per item (or one complete step of an idea), so each audio has the right intonation and ends naturally: lines that answer or echo each other stay in the same item (a setup and its punchline, a contrast, a question and its answer, a quote and who said it); cut only where the idea changes; an item never ends on a sentence that needs the next item. About 15 to 50 words per item, never over about 60; an item never spans two VO paragraphs. Fields: { "index": 1, 2, 3... (restarts at 1 in each file), "scene": the scene number (S03 = 3; in a Short's file, the Short's number), "text": the sentences exactly as in the VO (spoken punctuation), "voice": "Ryan", "instruction": the style line copied from doc/02_VOICE_SETUP.md section 2 (hook style for the hook scene and the first item of each Short, twist style for the final twist, default style elsewhere), "output": "E:/Studio/Film/videos/<name>/audio" (Shorts: ".../audio/shorts"), "batch": "<name>" (Short N: "<name>-short-N") }. Every item carries every field. The text of a scene's items joined together must equal that scene's narration in the ClipNook JSON. No {PLACEHOLDERS} and no alternative lines in "text": if a value is unknown yet, say so in section 7 of the .md. Valid JSON, UTF-8. TTS Studio names the audio files XXX_SYY_<first 10 chars>__<last 10 chars>.wav (XXX = index, YY = scene).
 
 ## Thumbnail prompt
 Once the script is written, propose a ready-to-paste prompt to generate the thumbnail with an image AI (for example ChatGPT image generation or Midjourney). Save it as videos/<name>/thumbnail-prompt.md and also show it in your final message. Include:
@@ -74,5 +77,5 @@ Once the script is written, propose a ready-to-paste prompt to generate the thum
 - What to avoid: realistic faces of real actors, official posters or key art, studio logos and other copyrighted characters or images. Use original artwork, silhouettes or symbols instead.
 
 ## When you are done
-Tell me the word count, the estimated length, and the facts you are least sure about. Then give me the thumbnail prompt (favourite first). Do not upload or publish anything.`
+Tell me the word count, the estimated length, the files you created (the .md and each .json), and the facts you are least sure about. Then give me the thumbnail prompt (favourite first). Do not upload or publish anything.`
 };
